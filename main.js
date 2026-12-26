@@ -5,11 +5,6 @@ $$("[data-wa]").forEach(a=>liga(a,"Olá! Vi o site da Shark Fitness e quero trei
 const nav=$(".nav"),bg=$(".nav__burger"),abre=v=>{nav.classList.toggle("ab",v);bg.setAttribute("aria-expanded",v);bg.setAttribute("aria-label",v?"Fechar menu":"Abrir menu")};
 bg.onclick=()=>abre(!nav.classList.contains("ab"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));addEventListener("keydown",e=>e.key=="Escape"&&abre(false));
 const rola=()=>{const t=$(".topo").offsetHeight;nav.classList.toggle("on",scrollY>t*.72);$(".wa").classList.toggle("off",scrollY<t*.8)};addEventListener("scroll",rola,{passive:true});rola();
-// desculpas: tocar come, tocar de novo devolve
-const bs=$$(".mar button"),conta=()=>{const c=bs.filter(b=>b.getAttribute("aria-pressed")=="true"),n=c.length,q=c.map(b=>{const t=b.dataset.d.replace(/\.$/,"");return`"${t[0].toLowerCase()+t.slice(1)}"`}),l=n>1?q.slice(0,-1).join(", ")+" e "+q[n-1]:q[0];
-$("[data-frase]").textContent=!n?"O tubarão está com fome.":n==bs.length?"Acabaram as desculpas. Bora treinar?":n==1?"Uma desculpa a menos.":`${["","","Duas","Três","Quatro"][n]} desculpas a menos.`;
-liga($("[data-envia]"),!n?"Olá! Vi o site da Shark Fitness e quero treinar aí. Como funciona?":`Olá! Vi o site da Shark Fitness. O tubarão comeu ${n>1?"as minhas desculpas":"a minha desculpa"}: ${l}. Quero treinar! Como funciona?`)};
-bs.forEach(b=>b.onclick=()=>{const v=b.getAttribute("aria-pressed")!="true";b.setAttribute("aria-pressed",v);$(".d",b).setAttribute("aria-hidden",v);$(".r",b).setAttribute("aria-hidden",!v);conta()});conta();
 // horário de Bragança Paulista
 const H={0:null,1:[5,22],2:[5,22],3:[5,22],4:[5,22],5:[5,21],6:[8,13]},ND=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const hora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value])),d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),t=+p.hour+p.minute/60,o=H[d],on=!!o&&t>=o[0]&&t<o[1];
